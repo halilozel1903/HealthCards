@@ -73,6 +73,14 @@ struct SleepStageChart: View {
                 AxisValueLabel(format: .dateTime.hour())
             }
         }
+        .chartYAxis {
+            // Beside the plot and just under each row's top line. On iOS 27 the automatic labels sit on the lines,
+            // across the bars.
+            AxisMarks(preset: .extended, position: .leading) { _ in
+                AxisGridLine()
+                AxisValueLabel(anchor: .topTrailing)
+            }
+        }
         .chartXAxis(showsAxes ? .automatic : .hidden)
         .chartYAxis(showsAxes ? .automatic : .hidden)
     }
