@@ -74,10 +74,11 @@ struct SleepStageChart: View {
             }
         }
         .chartYAxis {
-            // Beside the plot, not inside it: on iOS 27 the automatic labels sit on the grid lines and cover the bars.
+            // Beside the plot and just under each row's top line. On iOS 27 the automatic labels sit on the lines,
+            // across the bars.
             AxisMarks(preset: .extended, position: .leading) { _ in
                 AxisGridLine()
-                AxisValueLabel(centered: true)
+                AxisValueLabel(anchor: .topTrailing)
             }
         }
         .chartXAxis(showsAxes ? .automatic : .hidden)
